@@ -1,5 +1,13 @@
 # RU02-HVAC NEXT
 
+## Offline artifact validation + exact missing resource — 2027-01-01
+
+- User uploaded original `SVHvac_RU05.apk` into current conversation. Exact local artifact hash measured from full bytes: SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`, identical to both the historical successful and current unsuccessful device-active RU05 APK. APK archive integrity test PASS, 1,966 ZIP entries, signed `META-INF/CERT.RSA` exists. This does **not** prove rollback to factory RU02 was executed (no corresponding ADB verification output yet).
+- **New PROVEN resource mapping from binary `resources.arsc`:** exception `Resources$NotFoundException: String resource ID #0x7f0f00a0` refers to APK resource **`@string/theme` (0x7f0f00a0)**. Entry exists **only for `uiMode=0x20` (night configuration)**, value is string **`night`**. The baseline/default string table has this entry **absent**, and no day entry supplies it. Therefore looking up this resource under day UI mode can cause this exact missing-string exception. This explains the *resource exception* without proving any causal influence on missing `CarConfigUtil.init` or Fragrance UI.
+- **HYPOTHESIS:** failed and successful runs may have different effective `uiMode` at moment of `view/b.y0()` resource lookup; inspect existing logs and resource-use site to test this before any live UI toggles. The earlier failed day/night test already establishes that blindly switching the visual theme does not always make Fragrance appear.
+- Physical restore remains pending user output. Do not equate attached RU05 APK with executing a device rollback.
+
+
 ## E10 retry full-boot log analyzed — 2027-01-01 direct evidence
 
 - New complete `RU05_FRAGRANCE_RETRY_LOG.txt`: 198,797 lines, `adb logcat -d -v threadtime`; captures Android boot and active signed RU05 HVAC PID **3788**. User directly reports Fragrance button **absent** after complete reboot; verified active APK SHA256 remains `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`.
