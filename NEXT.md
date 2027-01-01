@@ -1,5 +1,12 @@
 # RU02-HVAC NEXT
 
+## Current recurrence — 2027-01-01, E10
+
+- **CURRENT:** The exact previously successful signed RU05 HVAC SHA `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522` is active from `/data/app` (PID snapshot 3788) after reinstall and full reboot; Fragrance button is **absent** this time.
+- The previous successful physical Fragrance operation remains PROVEN for that historical live run, but does **not** imply RU05+reboot is repeatably sufficient.
+- **Next one safe step:** capture `adb logcat -d -v threadtime` preserving existing buffer, identify HVAC PID3788 `VDB-EXTRA-CarConfigUtil` / `onVDConnected` / event918905, inspect current backend ext.configs byte12. If no startup logs remain, absence alone is inconclusive; further step must be chosen without guessing.
+- Avoid writes, reboots, repeated installers or night-mode toggles until this read-only comparison.
+
 ## End-to-end operation confirmed — 2026-11-13
 
 - **SUCCESS / PROVEN:** Signed RU05 HVAC on the canonical dealer RU `00.00.02` T1J, after full HU reboot, reveals Fragrance. User confirms populated cartridge UI, functioning controls **and actual physical scent ("пахнет")**.
