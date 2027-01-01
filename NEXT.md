@@ -1,5 +1,14 @@
 # RU02-HVAC NEXT
 
+## E11 planned — guarded RU05 reinstall + runtime CarConfigUtil activation diagnosis
+
+- User explicitly requests another signed RU05 HVAC installation after the verified native RU02 rollback, with goal **activating Fragrance button**. This request is for current official RU02/00.00.02 bench; do not infer firmware RU01 from colloquial mention of "01".
+- **NOT EXECUTED YET:** first do guarded install of pre-audited exact signed RU05 `SVHvac_RU05.apk` (SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`) only if `pm path` still reports native `/product/app/SVHvac/SVHvac.apk`; capture installed path/hash/PID and existing immediate logcat **before any HU reboot**.
+- **Test rationale:** Existing positive and two negative runs show identical RU05 APK but only the positive process recorded `CarConfigUtil.init`, `onVDConnected`, `918905` subscribe, and ext-config=C5. A plain reinstall or reboot without instrumentation is not a demonstrated activation method. Physical backend config bit50=1 in latest E10 data.
+- **Safety:** No config/property writes, system APK patches, guessed VDBus transactions, or indiscriminate repeated reboots; preserve stock system APK. Rollback: `adb shell cmd package uninstall-system-updates com.desaysv.svhvac`, then confirm `pm path` returns the factory `/product/app/SVHvac/SVHvac.apk`.
+- After confirming install and observing logs, choose one runtime-safe discriminator. Avoid conflating resource `@string/theme` (night-only and error seen in failures) with proven Fragrance root cause.
+
+
 ## PROVEN factory HVAC restored on HU — 2027-01-01
 
 - Following the RU05 E10 negative reproduction, the user explicitly requested rollback to native HVAC. Direct read-only ADB confirmation returned `package:/product/app/SVHvac/SVHvac.apk` from `adb shell pm path com.desaysv.svhvac`.
