@@ -1,5 +1,13 @@
 # RU02-HVAC CURRENT
 
+## PROVEN factory HVAC restored on HU — 2027-01-01
+
+- Following the RU05 E10 negative reproduction, the user explicitly requested rollback to native HVAC. Direct read-only ADB confirmation returned `package:/product/app/SVHvac/SVHvac.apk` from `adb shell pm path com.desaysv.svhvac`.
+- **PROVEN:** active Android package resolution now points to the built-in dealer RU02 HVAC, not the signed RU05 update under `/data/app`. Original RU02 version had previously been identified by `dumpsys package` as `Chery-8155_11_30e96fe2_2026-02-25_2604101629_R`.
+- No fresh `dumpsys package` version verification, post-rollback HVAC functional test or Engineering Fragrance setting readback has yet been supplied; the rollback command output itself was not pasted. Do not claim new test evidence for those dimensions.
+- **Current live state supersedes earlier RU05-active records.** Preserve native RU02; no reinstalls/reboots/writes unless explicitly requested.
+
+
 ## Offline artifact validation + exact missing resource — 2027-01-01
 
 - User uploaded original `SVHvac_RU05.apk` into current conversation. Exact local artifact hash measured from full bytes: SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`, identical to both the historical successful and current unsuccessful device-active RU05 APK. APK archive integrity test PASS, 1,966 ZIP entries, signed `META-INF/CERT.RSA` exists. This does **not** prove rollback to factory RU02 was executed (no corresponding ADB verification output yet).
