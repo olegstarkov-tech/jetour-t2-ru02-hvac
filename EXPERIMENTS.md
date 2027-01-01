@@ -93,6 +93,15 @@ Result: **PROVEN user-observed positive physical operation**.
 - Distinguish confirmed physical/user-level result from unmeasured electrical telemetry, cartridge-level sensor protocol or consistency after future cold boots; those were not instrumented.
 - Preserve stable working installation; no diagnostic action taken to obtain this confirmation.
 
+## E10 — RU05 same APK + reboot, button absent on a subsequent installation (2027-01-01 report)
+
+Result: **PROVEN negative UI recurrence / APK SHA match**, root cause unresolved.
+
+- User reports that after installing RU05 and fully rebooting the head unit, Fragrance button does not appear.
+- Active `/data/app/.../base.apk` SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522` matches the earlier successful RU05 exactly, versionName `Chery-8155_11_98bba4f_2024-12-19_2412202254_R`; PID `3788`. Stock RU02 still under `/product/app/SVHvac`.
+- Contrasts with E7-E9 successful case after a complete reboot; do **not** claim reboot is universally sufficient. The current vehicle config50 and per-process CarConfigUtil state have not been captured.
+- Next: read-only existing postboot logcat to compare current PID startup with E7 failed PID13304 and success PID7601. No blind changes.
+
 ## Experiment discipline
 
 For future tests record:
