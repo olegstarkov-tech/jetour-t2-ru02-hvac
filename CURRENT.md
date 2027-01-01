@@ -4,6 +4,13 @@ Status: active
 Canonical branch: `main`
 Recovery marker: `RU02-HVAC-CONTINUE`
 
+## NEW LIVE NEGATIVE REPRODUCTION — 2027-01-01 (date of current report)
+
+- Operator reports a **fresh RU05 HVAC installation followed by a full HU reboot, yet Fragrance button is absent**. This contradicts any claim that RU05+reboot always suffices; earlier successful RU05+reboot result remains valid for the earlier run.
+- **PROVEN current APK identity** via device `pm path`, `sha256sum`, `dumpsys package`: active `/data/app/~~2nMGMbJDNzQXpb9U5HwDEA==/com.desaysv.svhvac-4jwXZNyVBRxwOi0sJWpZIQ==/base.apk`, SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`, versionName `Chery-8155_11_98bba4f_2024-12-19_2412202254_R`, PID snapshot `3788`. Native RU02 remains in `/product/app/SVHvac/SVHvac.apk`, versionName `Chery-8155_11_30e96fe2_2026-02-25_2604101629_R`.
+- **PROVEN interpretation:** exact same RU05 APK hash runs, and the Fragrance button is absent. APK version mismatch is ruled out for this recurrence. **OPEN:** current Engineering config50/byte12, process-local CarConfigUtil initialization and ext.config delivery. No fresh logcat evidence yet. Avoid any new reboot/reinstall/change until read-only logs captured.
+- **ONE NEXT READ-ONLY STEP:** save full existing `adb logcat -d -v threadtime` to PC and extract HVAC PID3788 CarConfigUtil/onVDConnected/subscribe/config lines, plus backend ext.configs, without clearing buffers.
+
 ## PROVEN END-TO-END SUCCESS — 2026-11-13 direct live operator evidence
 
 - Canonical official RU T1J/Jetour T2, Desay SV8155 dealer RU firmware `00.00.02`, telematics: after installation of the exact **signed RU05 HVAC** (SHA256 `f7dd31844be3fab910d191cca8545391d5cb213c416950707c3d75f184e13522`) and **full head-unit reboot**, the user directly confirms:
