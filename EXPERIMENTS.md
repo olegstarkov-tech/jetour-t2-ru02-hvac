@@ -1,5 +1,12 @@
 # RU02-HVAC EXPERIMENTS
 
+## E11 — User reports RU05 reinstall + full HU reboot, Fragrance button still absent (2027-01-01)
+
+- User reports that, after the proven rollback to factory RU02 HVAC, they installed RU05 again and performed a full HU reboot. **Fragrance button remains absent**.
+- This is new direct user-observed negative UI evidence. **No E11 postinstall output, active on-device SHA, or E11 boot log has yet been supplied**, so do not equate this new installation with a newly verified on-device hash or proof of the same process-local missing CarConfigUtil signature; E10 already established that failure signature for a previous SHA-confirmed RU05 installation.
+- No more blind reinstall/reboot; next safe discriminator is a targeted read-only boot log from **this** run, plus active APK identity/PID, to see whether E10 missing CarConfigUtil.init/subscription recurs. Keep config and /product system files unchanged. E10 backend config had bit50=1, but this run has not yet measured it.
+
+
 ## PROVEN factory HVAC restored on HU — 2027-01-01
 
 - Following the RU05 E10 negative reproduction, the user explicitly requested rollback to native HVAC. Direct read-only ADB confirmation returned `package:/product/app/SVHvac/SVHvac.apk` from `adb shell pm path com.desaysv.svhvac`.
